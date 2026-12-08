@@ -1,3 +1,4 @@
+
 # SkillGraph
 
 Turns your ChatGPT, Claude and Claude Code conversations into `SKILL.md`, `AGENTS.md` and a temporal knowledge graph, using DeepSeek (`deepseek-flash`).
@@ -6,7 +7,7 @@ No login. Conversations are parsed and scrubbed in the browser and never stored 
 
 ## Pipeline
 
-| # | Stage | Runs on | Output (viewable + downloadable as JSON) |
+| # | Stage | Runs on | Output |
 |---|---|---|---|
 | 1 | Parse | browser | conversations from `.zip` / `conversations.json` / `.jsonl` (max 100) |
 | 2 | Scrub | browser | redacted conversations + list of what was removed |
@@ -22,8 +23,9 @@ Then: Review (accept / edit / reject) → Export (zip, or the saved workspace li
 
 ```bash
 npm install
-cp .env.example .env.local   # add your DEEPSEEK_API_KEY
-npm run dev                  # http://localhost:5173 (serves /api too)
+cp .env.example .env.local
+# Add your DEEPSEEK_API_KEY to .env.local
+npm run dev
 npm test
 npm run build
 ```
@@ -31,7 +33,7 @@ npm run build
 Environment variables:
 
 - `DEEPSEEK_API_KEY` (required): server-side only, never sent to the browser.
-- `BLOB_READ_WRITE_TOKEN`: Vercel Blob store for saved workspaces. Set automatically when you connect a Blob store to the Vercel project. Locally, workspaces are written to `.data/`.
+- `BLOB_READ_WRITE_TOKEN`: Vercel Blob store for saved workspaces.
 - `BLOB_ACCESS`: `private` (default) or `public`, matching the Blob store.
 - `DEEPSEEK_BASE_URL`: optional, defaults to `https://api.deepseek.com`.
 
